@@ -9,39 +9,42 @@
 
 using namespace pruebas;
 
-TEST_CASE("PilaInt: operaciones, clon y liberacion", "[file:pila]")
+TEST_CASE("PilaInt", "[file:pila]")
 {
-    PilaInt stack = crearPilaInt();
-    REQUIRE(esVacia(stack));
-    REQUIRE(cantidadElementos(stack) == 0);
-
-    pushAll(stack, {4, -2, 4});
-    REQUIRE_FALSE(esVacia(stack));
-    CHECK(top(stack) == 4);
-    CHECK(cantidadElementos(stack) == 3);
-
-    PilaInt copy = clon(stack);
-    pop(copy);
-    CHECK(cantidadElementos(copy) == 2);
-    CHECK(cantidadElementos(stack) == 3);
-    CHECK(top(stack) == 4);
-    destruir(copy);
-    pop(stack);
-    pop(stack);
-    pop(stack);
-    CHECK(esVacia(stack));
-    destruir(stack);
-}
-
-TEST_CASE("PilaInt: operaciones balancean memoria", "[memory][file:pila]")
-{
-    checkMemoriaEjecucion([] {
+    SECTION("operaciones, clon y liberacion")
+    {
         PilaInt stack = crearPilaInt();
-        push(stack, 3);
-        PilaInt stackCopy = clon(stack);
-        destruir(stackCopy);
+        REQUIRE(esVacia(stack));
+        REQUIRE(cantidadElementos(stack) == 0);
+
+        pushAll(stack, {4, -2, 4});
+        REQUIRE_FALSE(esVacia(stack));
+        CHECK(top(stack) == 4);
+        CHECK(cantidadElementos(stack) == 3);
+
+        PilaInt copy = clon(stack);
+        pop(copy);
+        CHECK(cantidadElementos(copy) == 2);
+        CHECK(cantidadElementos(stack) == 3);
+        CHECK(top(stack) == 4);
+        destruir(copy);
+        pop(stack);
+        pop(stack);
+        pop(stack);
+        CHECK(esVacia(stack));
         destruir(stack);
-    });
+    }
+
+    SECTION("PilaInt: operaciones balancean memoria")
+    {
+        checkMemoriaEjecucion([] {
+            PilaInt stack = crearPilaInt();
+            push(stack, 3);
+            PilaInt stackCopy = clon(stack);
+            destruir(stackCopy);
+            destruir(stack);
+        });
+    }
 }
 
 TEST_CASE("PilaInt: complejidad", "[benchmark][file:pila]")

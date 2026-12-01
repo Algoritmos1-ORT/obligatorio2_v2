@@ -9,33 +9,36 @@
 
 using namespace pruebas;
 
-TEST_CASE("ColaInt: operaciones, clon y liberacion", "[file:cola]")
+TEST_CASE("ColaInt", "[file:cola]")
 {
-    ColaInt queue = crearColaInt();
-    REQUIRE(esVacia(queue));
-    REQUIRE(cantidadElementos(queue) == 0);
-
-    enqueueAll(queue, {4, -2, 4});
-    CHECK(principio(queue) == 4);
-    CHECK(cantidadElementos(queue) == 3);
-
-    ColaInt copy = clon(queue);
-    desencolar(copy);
-    CHECK(principio(copy) == -2);
-    CHECK(principio(queue) == 4);
-    destruir(copy);
-    CHECK(drain(queue) == std::vector<int>{4, -2, 4});
-}
-
-TEST_CASE("ColaInt: operaciones balancean memoria", "[memory][file:cola]")
-{
-    checkMemoriaEjecucion([] {
+    SECTION("operaciones, clon y liberacion")
+    {
         ColaInt queue = crearColaInt();
-        encolar(queue, 3);
-        ColaInt queueCopy = clon(queue);
-        destruir(queueCopy);
-        destruir(queue);
-    });
+        REQUIRE(esVacia(queue));
+        REQUIRE(cantidadElementos(queue) == 0);
+
+        enqueueAll(queue, {4, -2, 4});
+        CHECK(principio(queue) == 4);
+        CHECK(cantidadElementos(queue) == 3);
+
+        ColaInt copy = clon(queue);
+        desencolar(copy);
+        CHECK(principio(copy) == -2);
+        CHECK(principio(queue) == 4);
+        destruir(copy);
+        CHECK(drain(queue) == std::vector<int>{4, -2, 4});
+    }
+
+    SECTION("operaciones balancean memoria")
+    {
+        checkMemoriaEjecucion([] {
+            ColaInt queue = crearColaInt();
+            encolar(queue, 3);
+            ColaInt queueCopy = clon(queue);
+            destruir(queueCopy);
+            destruir(queue);
+        });
+    }
 }
 
 TEST_CASE("ColaInt: complejidad", "[benchmark][file:cola]")
