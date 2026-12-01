@@ -11,57 +11,60 @@
 
 using namespace pruebas;
 
-TEST_CASE("MultisetInt: frecuencias y operaciones de conjuntos", "[file:multiset]")
+TEST_CASE("MultisetInt", "[file:multiset]")
 {
-    MultisetInt left = crearMultisetInt();
-    MultisetInt right = crearMultisetInt();
-    agregar(left, -1, 1);
-    agregar(left, 2, 3);
-    agregar(left, 5, 2);
-    agregar(right, 2, 1);
-    agregar(right, 3, 1);
-    agregar(right, 5, 3);
+    SECTION("frecuencias y operaciones de conjuntos")
+    {
+        MultisetInt left = crearMultisetInt();
+        MultisetInt right = crearMultisetInt();
+        agregar(left, -1, 1);
+        agregar(left, 2, 3);
+        agregar(left, 5, 2);
+        agregar(right, 2, 1);
+        agregar(right, 3, 1);
+        agregar(right, 5, 3);
 
-    CHECK(pertenece(left, -1));
-    CHECK_FALSE(pertenece(left, 3));
-    CHECK(cantidadElementos(left) == 6);
-    CHECK_FALSE(esVacio(left));
-    CHECK(contenidoEn(right, left) == false);
+        CHECK(pertenece(left, -1));
+        CHECK_FALSE(pertenece(left, 3));
+        CHECK(cantidadElementos(left) == 6);
+        CHECK_FALSE(esVacio(left));
+        CHECK(contenidoEn(right, left) == false);
 
-    MultisetInt united = unionConjuntos(left, right);
-    MultisetInt common = interseccionConjuntos(left, right);
-    MultisetInt difference = diferenciaConjuntos(left, right);
-    CHECK(cantidadElementos(united) == 8);
-    CHECK(cantidadElementos(common) == 3);
-    CHECK(cantidadElementos(difference) == 3);
-    CHECK(pertenece(common, 2));
-    CHECK(pertenece(difference, -1));
+        MultisetInt united = unionConjuntos(left, right);
+        MultisetInt common = interseccionConjuntos(left, right);
+        MultisetInt difference = diferenciaConjuntos(left, right);
+        CHECK(cantidadElementos(united) == 8);
+        CHECK(cantidadElementos(common) == 3);
+        CHECK(cantidadElementos(difference) == 3);
+        CHECK(pertenece(common, 2));
+        CHECK(pertenece(difference, -1));
 
-    borrar(left, 2);
-    CHECK(cantidadElementos(left) == 5);
-    CHECK(pertenece(left, 2));
-    MultisetInt copy = clon(left);
-    borrar(copy, 2);
-    CHECK(cantidadElementos(copy) == 4);
-    CHECK(cantidadElementos(left) == 5);
+        borrar(left, 2);
+        CHECK(cantidadElementos(left) == 5);
+        CHECK(pertenece(left, 2));
+        MultisetInt copy = clon(left);
+        borrar(copy, 2);
+        CHECK(cantidadElementos(copy) == 4);
+        CHECK(cantidadElementos(left) == 5);
 
-    destruir(copy);
-    destruir(difference);
-    destruir(common);
-    destruir(united);
-    destruir(right);
-    destruir(left);
-}
-
-TEST_CASE("MultisetInt: operaciones balancean memoria", "[memory][file:multiset]")
-{
-    checkMemoriaEjecucion([] {
-        MultisetInt values = crearMultisetInt();
-        agregar(values, 3, 1);
-        MultisetInt copy = clon(values);
         destruir(copy);
-        destruir(values);
-    });
+        destruir(difference);
+        destruir(common);
+        destruir(united);
+        destruir(right);
+        destruir(left);
+    }
+
+    SECTION("operaciones balancean memoria")
+    {
+        checkMemoriaEjecucion([] {
+            MultisetInt values = crearMultisetInt();
+            agregar(values, 3, 1);
+            MultisetInt copy = clon(values);
+            destruir(copy);
+            destruir(values);
+        });
+    }
 }
 
 TEST_CASE("MultisetInt: complejidad", "[benchmark][file:multiset]")

@@ -9,34 +9,37 @@
 
 using namespace pruebas;
 
-TEST_CASE("ListaPosInt: insercion posicional, borrado y clon", "[file:lista]")
+TEST_CASE("ListaPosInt", "[file:lista]")
 {
-    ListaPosInt list = crearListaPosInt();
-    agregar(list, 2, 0);
-    agregar(list, 4, 1);
-    agregar(list, 3, 1);
-    agregar(list, 5, 99);
-    CHECK(readList(list) == std::vector<int>{2, 3, 4, 5});
-    CHECK(cantidadElementos(list) == 4);
-
-    ListaPosInt copy = clon(list);
-    borrar(copy, 0);
-    borrar(copy, 99);
-    CHECK(readList(copy) == std::vector<int>{3, 4, 5});
-    CHECK(readList(list) == std::vector<int>{2, 3, 4, 5});
-    destruir(copy);
-    destruir(list);
-}
-
-TEST_CASE("ListaPosInt: operaciones balancean memoria", "[memory][file:lista]")
-{
-    checkMemoriaEjecucion([] {
+    SECTION("insercion posicional, borrado y clon")
+    {
         ListaPosInt list = crearListaPosInt();
-        agregar(list, 3, 0);
-        ListaPosInt listCopy = clon(list);
-        destruir(listCopy);
+        agregar(list, 2, 0);
+        agregar(list, 4, 1);
+        agregar(list, 3, 1);
+        agregar(list, 5, 99);
+        CHECK(readList(list) == std::vector<int>{2, 3, 4, 5});
+        CHECK(cantidadElementos(list) == 4);
+
+        ListaPosInt copy = clon(list);
+        borrar(copy, 0);
+        borrar(copy, 99);
+        CHECK(readList(copy) == std::vector<int>{3, 4, 5});
+        CHECK(readList(list) == std::vector<int>{2, 3, 4, 5});
+        destruir(copy);
         destruir(list);
-    });
+    }
+
+    SECTION("operaciones balancean memoria")
+    {
+        checkMemoriaEjecucion([] {
+            ListaPosInt list = crearListaPosInt();
+            agregar(list, 3, 0);
+            ListaPosInt listCopy = clon(list);
+            destruir(listCopy);
+            destruir(list);
+        });
+    }
 }
 
 TEST_CASE("ListaPosInt: complejidad", "[benchmark][file:lista]")

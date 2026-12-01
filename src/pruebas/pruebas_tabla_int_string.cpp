@@ -9,38 +9,41 @@
 
 using namespace pruebas;
 
-TEST_CASE("TablaIntString: agregar, actualizar, borrar y clonar", "[file:tabla]")
+TEST_CASE("TablaIntString", "[file:tabla]")
 {
-    TablaIntString table = crearTablaIntString(2);
-    agregar(table, -3, "negative");
-    agregar(table, 5, "five");
-    agregar(table, 7, "seven");
-    agregar(table, 5, "updated");
-    CHECK(cantidadElementos(table) == 3);
-    CHECK(estaDefinida(table, -3));
-    CHECK(std::string(recuperar(table, 5)) == "updated");
-    CHECK_FALSE(estaDefinida(table, 8));
+    SECTION("agregar, actualizar, borrar y clonar")
+    {
+        TablaIntString table = crearTablaIntString(2);
+        agregar(table, -3, "negative");
+        agregar(table, 5, "five");
+        agregar(table, 7, "seven");
+        agregar(table, 5, "updated");
+        CHECK(cantidadElementos(table) == 3);
+        CHECK(estaDefinida(table, -3));
+        CHECK(std::string(recuperar(table, 5)) == "updated");
+        CHECK_FALSE(estaDefinida(table, 8));
 
-    TablaIntString copy = clon(table);
-    borrar(copy, 5);
-    CHECK_FALSE(estaDefinida(copy, 5));
-    CHECK(estaDefinida(table, 5));
-    CHECK(cantidadElementos(copy) == 2);
-    destruir(copy);
-    borrar(table, -3);
-    CHECK(cantidadElementos(table) == 2);
-    destruir(table);
-}
-
-TEST_CASE("TablaIntString: operaciones balancean memoria", "[memory][file:tabla]")
-{
-    checkMemoriaEjecucion([] {
-        TablaIntString table = crearTablaIntString(1);
-        agregar(table, 3, "three");
         TablaIntString copy = clon(table);
+        borrar(copy, 5);
+        CHECK_FALSE(estaDefinida(copy, 5));
+        CHECK(estaDefinida(table, 5));
+        CHECK(cantidadElementos(copy) == 2);
         destruir(copy);
+        borrar(table, -3);
+        CHECK(cantidadElementos(table) == 2);
         destruir(table);
-    });
+    }
+
+    SECTION("TablaIntString: operaciones balancean memoria")
+    {
+        checkMemoriaEjecucion([] {
+            TablaIntString table = crearTablaIntString(1);
+            agregar(table, 3, "three");
+            TablaIntString copy = clon(table);
+            destruir(copy);
+            destruir(table);
+        });
+    }
 }
 
 TEST_CASE("TablaIntString: complejidad", "[benchmark][file:tabla]")
