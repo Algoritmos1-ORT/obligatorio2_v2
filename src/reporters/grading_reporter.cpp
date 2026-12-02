@@ -78,7 +78,7 @@ public:
             if (group.passed) {
                 ++passed;
             } else if (!group.ungradableFailure && group.failedSections > 0 &&
-                       group.failedSections * 2 < group.sections) {
+                       group.failedSections * 2 <= group.sections) {
                 ++partial;
             } else {
                 ++failed;
