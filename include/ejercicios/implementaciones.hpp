@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cassert>
+#include <string.h>
 
 #include "pila_int.hpp"
 #include "cola_int.hpp"
